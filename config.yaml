@@ -1,0 +1,32 @@
+# Proxy Checker Configuration
+# All fields have sensible defaults; override only what you need.
+
+input:
+  proxy_file: "./proxies.txt"
+
+network:
+  timeout_ms: 3000
+  connect_timeout_ms: 500
+  retries: 0
+  retry_backoff_ms: 500
+  concurrency: 500
+
+test:
+  protocols: ["http"]
+  judge_url: "https://httpbin.org/ip"
+  fallback_judge_urls:
+    - "https://api.ipify.org?format=json"
+  check_anonymity: false
+  check_geo: false
+  geo_db_path: "./GeoLite2-Country.mmdb"
+
+output:
+  format: "json"
+  path: "./results_http"
+  sort_by: "latency"
+  include_dead: true
+  alive_file: "./working_proxies.txt"
+
+logging:
+  level: "info"
+  log_file: "./proxy_checker.log"

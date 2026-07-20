@@ -1,0 +1,15 @@
+__pycache__/
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+*.egg-info/
+results*.json
+results*.csv
+*.log
+working_proxies.txt
+.DS_Store
+
+# proxy lists (don't commit proxy lists)
+working_http_*.txt
+New Text File*.txt
